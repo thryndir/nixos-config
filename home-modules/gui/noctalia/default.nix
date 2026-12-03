@@ -9,6 +9,7 @@ in
     ./theme.nix
     ./bar.nix
     ./widgets.nix
+    ./lockscreen.nix
   ];
 
   home.packages = with pkgs;
