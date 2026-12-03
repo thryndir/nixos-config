@@ -7,11 +7,12 @@
     ./music.nix
     ./syncthing.nix
     ./zk.nix
+    ./auto-pw-loopback.nix
   ]
   ++ (lib.optionals (osConfig.networking.hostName == "nixos-hypr") 
   [
     ./gui/hyprland.nix
-    ./gui/noctalia.nix
+    ./gui/noctalia/default.nix
   ])
   ++ (lib.optionals (osConfig.networking.hostName != "nixos-hypr")
   [
@@ -28,6 +29,7 @@
     pkgs.tinymist pkgs.d2 pkgs.vivify
     pkgs.ripgrep pkgs.fzf pkgs.visidata pkgs.pandoc
     pkgs.prettier pkgs.killall pkgs.slurp pkgs.grim
+    pkgs.xsel
   ];
 
   stylix =
@@ -156,7 +158,7 @@
     };
   };
 
-  programs.home-manager.enable = true;
+  # programs.home-manager.enable = true;
 
   home =
   {

@@ -1,7 +1,7 @@
 {
   inputs =
   {
-    nixpkgs.url = "github:NixOs/nixpkgs/nixos-25.11";
+    nixpkgs.url = "github:NixOs/nixpkgs/nixos-26.05";
     nixpkgs-unstable.url = "github:NixOs/nixpkgs/nixos-unstable";
     nur.url = "github:nix-community/NUR";
     zsh-nix-shell =
@@ -20,12 +20,12 @@
     };
     home-manager =
     {
-      url = "github:nix-community/home-manager/release-25.11";
+      url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     stylix =
     {
-      url = "github:nix-community/stylix/release-25.11";
+      url = "github:nix-community/stylix/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     noctalia =
@@ -73,6 +73,7 @@
         }
         {
           home-manager.useGlobalPkgs = true;
+          home-manager.backupFileExtension = "backup";
           home-manager.users.lgalloux = import ./home-modules/home.nix; 
           home-manager.useUserPackages = true;
           home-manager.extraSpecialArgs =

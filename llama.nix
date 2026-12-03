@@ -7,7 +7,7 @@
 
   services.llama-cpp =
   {
-    enable = true;
+    enable = false;
     model = "/var/lib/llama-models/gemma-4-26B-A4B-it-UD-Q4_K_M.gguf";
     port = 10001;
     package = pkgs-unstable.llama-cpp-rocm;

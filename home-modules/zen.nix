@@ -26,13 +26,9 @@ in
   imports =
   [
     inputs.zen-browser.homeModules.twilight
+    ./zen-shortcuts.nix
     ./vimium-c.nix
   ];
-
-  home.file.".zen/lgalloux/zen-keyboard-shortcuts.json" =
-  {
-    source = ./zen-shortcuts.json;
-  };
 
   xdg.mimeApps =
   {

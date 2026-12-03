@@ -1,0 +1,31 @@
+{
+  "doxygen_func": {
+    "prefix": "dox_func",
+    "body": [
+      "/**",
+      " * @brief ",
+      " *",
+      " * @param ",
+      " * @throw ",
+      " * @return ",
+      " */"
+    ],
+    "description": "Bloc Doxygen pour une fonction"
+  },
+  "doxygen_struct": {
+    "prefix": "dox_struct",
+    "body": [
+      "/**",
+      " * @brief ",
+      " *",
+      " * @details ",
+      " */"
+    ]
+  },
+  "doxygen_member": {
+    "prefix": "dox_member",
+    "body": [
+      "///<"
+    ]
+  }
+}

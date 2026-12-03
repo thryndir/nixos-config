@@ -29,7 +29,7 @@
     settings =
     {
       monitor = [ ", preferred, auto-up, 1" "DP-2, 2560x1600@144, auto, 1.33" ];
-      exec-once = "noctalia-shell";
+      exec-once = "noctalia";
       env =
       [
         "XDG_SESSION_TYPE,wayland"
@@ -85,7 +85,7 @@
 
       dwindle =
       {
-        pseudotile = true;
+        # pseudotile = true;
         preserve_split = true;
       };
 
@@ -97,7 +97,7 @@
         "$mainMod, Q, killactive"
         "$mainMod, F, fullscreen"
         "$mainMod, P, pseudo"
-        "$mainMod, V, togglesplit"
+        # "$mainMod, V, togglesplit"
         
         "$mainMod, SPACE, exec, noctalia-shell ipc call launcher toggle"
         "$mainMod, ESCAPE, exec, noctalia-shell ipc call lockScreen lock"

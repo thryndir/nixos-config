@@ -6,7 +6,7 @@ let
   {
     name = "blissify-unstable";
     src = inputs.blissify-rs-src;
-    cargoHash = "sha256-ShStjDSeXCSLU1u2SkAS3HCeRDAOpvNH71Sm/787RM0=";
+    cargoHash = "sha256-YM/oTpdeuJO1Dj7XrURdqfu+OZ7EA8ABoZkcYgBjFRQ=";
     nativeBuildInputs = [ pkgs.pkg-config pkgs.llvmPackages.libclang ];
     buildInputs = [ pkgs.ffmpeg pkgs.sqlite pkgs.alsa-lib ];
     LIBCLANG_PATH = "${pkgs.llvmPackages.libclang.lib}/lib";

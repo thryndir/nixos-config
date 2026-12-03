@@ -21,10 +21,13 @@
 
   programs =
   {
-    hyprland.enable = true;
-    virt-manager = true;
+    hyprland =
+    {
+      enable = true;
+      xwayland.enable = true;
+      withUWSM = true;
+    };
     xwayland.enable = true;
-    hyprland.xwayland.enable = true;
     steam.enable = true;
     gamescope.enable = true;
     zsh.enable = true;
