@@ -1,4 +1,4 @@
-{  pkgs, config, pkgs-unstable, inputs, osConfig, lib, ...}:
+{  pkgs, config, inputs, osConfig, lib, ...}:
 {
   imports =
   [
@@ -20,16 +20,15 @@
      ../stylix.nix
   ]);
     
-  home.packages =
+  home.packages = with pkgs;
   [
-    pkgs.nixd pkgs-unstable.bluetui pkgs.delta
-    pkgs.brave pkgs.obsidian pkgs.man-pages 
-    pkgs.man-pages-posix pkgs.htop
-    pkgs.nvtopPackages.amd pkgs.typst
-    pkgs.tinymist pkgs.d2 pkgs.vivify
-    pkgs.ripgrep pkgs.fzf pkgs.visidata pkgs.pandoc
-    pkgs.prettier pkgs.killall pkgs.slurp pkgs.grim
-    pkgs.xsel
+    nixd bluetui delta
+    brave obsidian man-pages 
+    man-pages-posix htop
+    nvtopPackages.amd typst
+    tinymist d2 vivify
+    ripgrep fzf visidata pandoc
+    killall wl-clipboard
   ];
 
   stylix =
@@ -56,6 +55,12 @@
       hyprland.default = [ "hyprland" "gtk" ];
     };
   };
+
+  programs.man =
+  {
+    enable = true;
+    generateCaches = true;
+  };
   
   programs.git =
   {
@@ -71,10 +76,7 @@
     };
   };
 
-  programs.alacritty =
-  {
-    enable = true;
-  };
+  programs.alacritty.enable = true;
 
   programs.delta =
   {
@@ -157,8 +159,6 @@
       recolor-reverse-video = true;
     };
   };
-
-  # programs.home-manager.enable = true;
 
   home =
   {

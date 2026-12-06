@@ -1,12 +1,13 @@
-{ pkgs, inputs, config, ... }:
+{ pkgs, inputs, ... }:
 {
   imports =
   [
     /home/lgalloux/nixos/hardware-configuration.nix
-    ./sddm-theme.nix
+    ./sddm.nix
     ./stylix.nix
     ./llama.nix
     ./udev-stm32.nix
+    ./oo7.nix
     inputs.stylix.nixosModules.stylix
   ];
 
@@ -33,25 +34,42 @@
     zsh.enable = true;
   };
 
-  users.groups.lgalloux.members =
-  [
-    "lgalloux"
-  ];
-
-  users.users.lgalloux =
+  users =
   {
-    group = "lgalloux";
-    extraGroups = 
-    [ 
-      "wheel" "networkmanager"
-      "video" "input" "seat"
-      "libvirtd" "kvm" "podman"
-      "users"
-    ];
-    isNormalUser = true;
-    shell = pkgs.zsh;
+    groups =
+    {
+      lgalloux = {};
+      podman-runner = {};
+    };
+    users =
+    {
+      lgalloux =
+      {
+        isNormalUser = true;
+        group = "lgalloux";
+        extraGroups = 
+        [ 
+          "wheel" "networkmanager"
+          "video" "input" "seat"
+          "libvirtd" "kvm" "podman"
+          "users"
+        ];
+        shell = pkgs.zsh;
+      };
+      podman-runner =
+      {
+        isSystemUser = true;
+        group = "podman-runner";
+        home = "/var/lib/podman-runner";
+        createHome = true;
+        linger = true;
+        autoSubUidGidRange = true;
+      };
+    };
   };
 
+  documentation.man.cache.enable = true;
+  
   virtualisation =
   {
     podman =
@@ -65,13 +83,14 @@
     oci-containers.containers.vane =
     {
       image = "itzcrazykns1337/vane:slim-latest";
+      podman.user = "podman-runner";
       ports = [ "3000:3000" ];
       extraOptions = [ "--add-host=host.docker.internal:host-gateway" ];
       volumes = [ "data:/home/vane/data" ];
     };
   };
   nix.settings.experimental-features=["nix-command" "flakes"];
-  security.sudo.extraConfig = ''Defaults !sudoedit_checkdir'';
+  security.sudo.extraConfig = "Defaults !sudoedit_checkdir";
   security.rtkit.enable = true;
 
   services =

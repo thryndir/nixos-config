@@ -16,6 +16,7 @@ in
   [
     libqalculate
     nixos-icons
+    libsecret
   ];
 
   programs.noctalia =
