@@ -11,7 +11,7 @@
   ]
   ++ (lib.optionals (osConfig.networking.hostName == "nixos-hypr") 
   [
-    ./gui/hyprland.nix
+    ./gui/umbriel.nix
     ./gui/noctalia/default.nix
   ])
   ++ (lib.optionals (osConfig.networking.hostName != "nixos-hypr")
@@ -35,26 +35,26 @@
   {
     targets.zen-browser.enable = false;
     targets.helix.enable = false;
-    targets.hyprland.enable = false;
+    targets.noctalia.enable = false;
   };
   
   services.ssh-agent.enable = true;
 
-  xdg.portal =
-  {
-    enable = true;
-    xdgOpenUsePortal = true;
-    extraPortals =
-    [
-      pkgs.xdg-desktop-portal-hyprland
-      pkgs.xdg-desktop-portal-gtk
-    ];
-    config =
-    {
-      common.default = [ "gtk" ];
-      hyprland.default = [ "hyprland" "gtk" ];
-    };
-  };
+  # xdg.portal =
+  # {
+  #   enable = true;
+  #   xdgOpenUsePortal = true;
+  #   extraPortals =
+  #   [
+  #     pkgs.xdg-desktop-portal-hyprland
+  #     pkgs.xdg-desktop-portal-gtk
+  #   ];
+  #   config =
+  #   {
+  #     common.default = [ "gtk" ];
+  #     hyprland.default = [ "hyprland" "gtk" ];
+  #   };
+  # };
 
   programs.man =
   {

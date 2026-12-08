@@ -22,7 +22,7 @@ in
   programs.noctalia =
   {
     enable = true;
-    systemd.enable = false;
+    systemd.enable = true;
 
     settings =
     {

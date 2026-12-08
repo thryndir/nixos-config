@@ -7,6 +7,7 @@
       embeddedTheme = "pixel_sakura";
     })
   ];
+
   services.displayManager.sddm =
   {
     enable = true;

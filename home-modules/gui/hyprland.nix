@@ -1,35 +1,35 @@
-{ config, ... }:
+{ config, pkgs, ... }:
 {
-  home.file.".wallpaper/tokyonight.png" =
-  {
-    source = ../../assets/tokyonight.png;
-    target = ".wallpaper/tokyonight.png";
-  };
+  # home.file.".wallpaper/tokyonight.png" =
+  # {
+  #   source = ../../assets/tokyonight.png;
+  #   target = ".wallpaper/tokyonight.png";
+  # };
 
-  services.hyprpaper =
-  {
-    enable = true;
-    settings =
-    {
-      preload =
-      [
-        "${config.home.homeDirectory}/.wallpaper/tokyonight.png"
-      ];
-      wallpaper =
-      [
-        ",${config.home.homeDirectory}/.wallpaper/tokyonight.png"
-      ];
-    };
-  };
+  # services.hyprpaper =
+  # {
+  #   enable = true;
+  #   settings =
+  #   {
+  #     preload =
+  #     [
+  #       "${config.home.homeDirectory}/.wallpaper/tokyonight.png"
+  #     ];
+  #     wallpaper =
+  #     [
+  #       ",${config.home.homeDirectory}/.wallpaper/tokyonight.png"
+  #     ];
+  #   };
+  # };
 
   wayland.windowManager.hyprland =
   {
     enable = true;
     xwayland.enable = true;
+    configType = "hyprlang";
     settings =
     {
       monitor = [ ", preferred, auto-up, 1" "DP-2, 2560x1600@144, auto, 1.33" ];
-      exec-once = "noctalia";
       env =
       [
         "XDG_SESSION_TYPE,wayland"

@@ -8,7 +8,6 @@
     ./llama.nix
     ./udev-stm32.nix
     ./oo7.nix
-    inputs.stylix.nixosModules.stylix
   ];
 
   boot.loader =
@@ -17,17 +16,17 @@
     systemd-boot.enable = true;
     systemd-boot.configurationLimit = 8;
   };
-  boot.kernelPackages = pkgs.linuxKernel.packages.linux_6_6; # to avoid bluetooth issues on my mb
   boot.initrd.kernelModules = [ "amdgpu" ];
 
   programs =
   {
-    hyprland =
-    {
-      enable = true;
-      xwayland.enable = true;
-      withUWSM = true;
-    };
+    # hyprland =
+    # {
+    #   enable = true;
+    #   xwayland.enable = true;
+    #   withUWSM = true;
+    # };
+    umbriel.enable = true;
     xwayland.enable = true;
     steam.enable = true;
     gamescope.enable = true;
@@ -95,13 +94,26 @@
 
   services =
   {
-    xserver.xkb.layout = "us";
-    xserver.xkb.variant = "altgr-intl";
-    xserver.videoDrivers = [ "amdgpu" ];
+    xserver.xkb =
+    {
+      layout = "us";
+      variant = "altgr-intl";
+    };
     resolved.enable = true;
     pulseaudio.enable = false;
     syncthing.openDefaultPorts = true;
     flatpak.enable = true;
+    # displayManager =
+    # {
+    #   noctalia-greeter =
+    #   {
+    #     enable = true;
+    #     settings =
+    #     {
+    #       session.default = "hyprland-uwsm";
+    #     };
+    #   };
+    # };
     pipewire =
     {
       enable = true;
@@ -133,38 +145,43 @@
         EMPTY_PRE_POST_CLEANUP = true;
       };
     };
+
+    power-profiles-daemon.enable = true;
+    upower.enable = true;
+
     searx =
     {
       enable = true;
-      package = pkgs.searxng;
-      environmentFile = "/home/lgalloux/.config/secrets/searxng.env";
+      environmentFile = "/etc/searxng/secret.env";
       settings =
       {
-        general.debug = false;
-        server.bind_address = "0.0.0.0";
+        use_default_settings = true;
+
+        server =
+        {
+          bind_address = "0.0.0.0"; 
+          port = 8080;
+          public_instance = false;
+          limiter = false;
+        };
+
         search =
         {
-          formats =
-          [
-            "html"
-            "json"
-          ];
+          formats = [ "html" "json" ];
+          default_lang = "en-US";
+          safe_search = 0;
         };
-        engines =
-        [
-          {
-            name = "wolframalpha";
-            shortcut = "wa";
-            engine = "wolframalpha_noapi";
-            timeout = 6.0;
-            categories = "science";
-            disabled = false;
-          }
-        ];
+
+        outgoing =
+        {
+          request_timeout = 3.0;
+          max_request_timeout = 10.0;
+          retries = 2;
+          pool_connections = 50;
+          enable_http2 = true;
+        };
       };
     };
-    power-profiles-daemon.enable = true;
-    upower.enable = true;
   };
 
   console.keyMap = "us";

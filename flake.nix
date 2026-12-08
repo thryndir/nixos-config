@@ -1,7 +1,7 @@
 {
   inputs =
   {
-    nixpkgs.url = "github:NixOs/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOs/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOs/nixpkgs/nixos-unstable";
     nur.url = "github:nix-community/NUR";
     zsh-nix-shell =
@@ -20,17 +20,22 @@
     };
     home-manager =
     {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     stylix =
     {
-      url = "github:nix-community/stylix/release-26.05";
+      url = "github:nix-community/stylix/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     noctalia =
     {
       url = "github:noctalia-dev/noctalia-shell";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
+    umbriel =
+    {
+      url = "github:noctalia-dev/umbriel";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
     blissify-rs-src =
@@ -83,6 +88,7 @@
         }
         home-manager.nixosModules.home-manager
         ./configuration.nix
+        inputs.stylix.nixosModules.stylix
       ];
     };
     homeConfigurations.lgalloux = home-manager.lib.homeManagerConfiguration

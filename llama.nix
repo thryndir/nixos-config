@@ -1,4 +1,4 @@
-{ inputs, pkgs, pkgs-unstable, lib, ... }:
+{ pkgs-unstable, ... }:
 {
   environment.systemPackages = 
   [
@@ -7,12 +7,18 @@
 
   services.llama-cpp =
   {
-    enable = false;
-    model = "/var/lib/llama-models/gemma-4-26B-A4B-it-UD-Q4_K_M.gguf";
+    enable = true;
     port = 10001;
     package = pkgs-unstable.llama-cpp-rocm;
-    host = "0.0.0.0";
-    extraFlags = [ "-c" "131072" "-ngl" "all" "--cache-ram" "0" "--ctx-checkpoints" "0" ];
+    settings =
+    {
+      ctx-size = 131072;
+      n-gpu-layers = "all";
+      cache-ram = 0;
+      ctx-checkpoints = 0;
+      model = "/var/lib/llama-models/gemma-4-26B-A4B-it-UD-Q4_K_M.gguf";
+      host = "0.0.0.0";
+    };
   };
   
   # systemd.services.llama-swap.environment =
