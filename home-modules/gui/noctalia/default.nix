@@ -1,11 +1,10 @@
-{ inputs, pkgs, ... }:
+{ pkgs, ... }:
 let
   icon_path = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
 in
 {
   imports =
   [
-    inputs.noctalia.homeModules.default
     ./theme.nix
     ./bar.nix
     ./widgets.nix

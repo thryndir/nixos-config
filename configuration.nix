@@ -3,7 +3,7 @@
   imports =
   [
     /home/lgalloux/nixos/hardware-configuration.nix
-    ./sddm.nix
+    # ./sddm.nix
     ./stylix.nix
     ./llama.nix
     ./udev-stm32.nix
@@ -26,7 +26,7 @@
     #   xwayland.enable = true;
     #   withUWSM = true;
     # };
-    umbriel.enable = true;
+    niri.enable = true;
     xwayland.enable = true;
     steam.enable = true;
     gamescope.enable = true;
@@ -103,17 +103,16 @@
     pulseaudio.enable = false;
     syncthing.openDefaultPorts = true;
     flatpak.enable = true;
-    # displayManager =
-    # {
-    #   noctalia-greeter =
-    #   {
-    #     enable = true;
-    #     settings =
-    #     {
-    #       session.default = "hyprland-uwsm";
-    #     };
-    #   };
-    # };
+    displayManager =
+    {
+      noctalia-greeter =
+      {
+        enable = true;
+        settings =
+        {
+        };
+      };
+    };
     pipewire =
     {
       enable = true;

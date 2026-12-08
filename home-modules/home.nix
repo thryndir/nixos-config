@@ -11,7 +11,7 @@
   ]
   ++ (lib.optionals (osConfig.networking.hostName == "nixos-hypr") 
   [
-    ./gui/umbriel.nix
+    ./gui/niri.nix
     ./gui/noctalia/default.nix
   ])
   ++ (lib.optionals (osConfig.networking.hostName != "nixos-hypr")

@@ -1,19 +1,31 @@
-{ pkgs, ...}:
+{ pkgs, inputs, ...}:
 {
-  environment.systemPackages =
+  imports =
   [
-    (pkgs.sddm-astronaut.override
-    {
-      embeddedTheme = "pixel_sakura";
-    })
+    inputs.qylock.nixosModules.default
+  ];
+  environment.systemPackages = with pkgs;
+  [
+    gst_all_1.gstreamer
+    gst_all_1.gst-plugins-base
+    gst_all_1.gst-plugins-good
+    gst_all_1.gst-plugins-bad
+    gst_all_1.gst-plugins-ugly
   ];
 
   services.displayManager.sddm =
   {
     enable = true;
     wayland.enable = true;
-    package = pkgs.kdePackages.sddm;
-    theme = "sddm-astronaut-theme";
-    extraPackages = [ pkgs.sddm-astronaut ];
+  };
+
+  programs.qylock =
+  {
+    enable = true;
+    theme = "sword";
+    themeOptions =
+    {
+      
+    };
   };
 }
